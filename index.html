@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="work">工作</button>
+        <button class="mode-tab" data-mode="shortBreak">短休息</button>
+        <button class="mode-tab" data-mode="longBreak">长休息</button>
+      </div>
+
+      <div class="timer-container">
+        <svg class="progress-ring" width="200" height="200">
+          <circle class="progress-ring-bg" cx="100" cy="100" r="90"/>
+          <circle class="progress-ring-fill" cx="100" cy="100" r="90" id="progressRing"/>
+        </svg>
+        <div class="timer-display">
+          <span id="timeLeft">25:00</span>
+          <span class="mode-label" id="modeLabel">工作</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="resetBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary" id="startBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="pauseIcon" style="display:none">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button class="btn btn-secondary" id="skipBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 4 15 12 5 20 5 4"/>
+            <line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pomodoro-count">
+        <span class="tomato-icon">🍅</span>
+        <span id="pomodoroCount">0</span>
+        <span class="count-label">个番茄</span>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

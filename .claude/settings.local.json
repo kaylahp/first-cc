@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(mkdir -p /tmp/npm-cache)",
+      "Bash(npm config *)",
+      "Bash(git *)"
+    ]
+  }
+}
